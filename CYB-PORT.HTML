@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSec Portfolio | GitHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d1117;
+            --secondary: #161b22;
+            --accent: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-red: #f85149;
+            --text-primary: #f0f6fc;
+            --text-secondary: #c9d1d9;
+            --card-bg: #21262d;
+            --border-color: #30363d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--secondary);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent-green);
+            font-size: 24px;
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--secondary), var(--primary));
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--accent), var(--accent-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .terminal {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            max-width: 700px;
+            margin: 40px auto;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background-color: var(--secondary);
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-button.red {
+            background-color: var(--accent-red);
+        }
+
+        .terminal-button.yellow {
+            background-color: #d29922;
+        }
+
+        .terminal-button.green {
+            background-color: var(--accent-green);
+        }
+
+        .terminal-body {
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+        }
+
+        .terminal-prompt {
+            color: var(--accent-green);
+        }
+
+        .terminal-command {
+            color: var(--accent);
+        }
+
+        .terminal-output {
+            margin-top: 10px;
+            color: var(--text-secondary);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent), var(--accent-green));
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-img {
+            height: 180px;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .project-img i {
+            font-size: 64px;
+            color: var(--accent);
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-tag {
+            background-color: var(--secondary);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-link {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: var(--accent-green);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .skill-category {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .skill-category h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background-color: var(--secondary);
+            color: var(--text-primary);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 40px auto;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            max-width: 900px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--text-secondary);
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-red);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h2 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .modal-body {
+            line-height: 1.6;
+        }
+
+        .ticket-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .ticket-table th, .ticket-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+        }
+
+        .ticket-table th {
+            background-color: var(--secondary);
+            color: var(--accent);
+        }
+
+        .ticket-details {
+            background-color: var(--secondary);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .ticket-details h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .ticket-step {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .ticket-step h4 {
+            color: var(--accent-green);
+            margin-bottom: 5px;
+        }
+
+        .hash-value {
+            font-family: 'Courier New', monospace;
+            background-color: var(--secondary);
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-section h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .modal-list {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .modal-list li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background-color: var(--secondary);
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--text-secondary);
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-link:hover {
+            color: var(--accent);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .skills {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .modal-content {
+                padding: 20px;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>CyberSec Portfolio</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#projects">Projects</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Security Researcher & Ethical Hacker</h2>
+            <p>Showcasing my cybersecurity projects, research, and contributions to the security community.</p>
+
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <div class="terminal-button red"></div>
+                        <div class="terminal-button yellow"></div>
+                        <div class="terminal-button green"></div>
+                    </div>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@cybersec-portfolio:~$</span>
+                        <span class="terminal-command">cat about_me.txt</span>
+                    </div>
+                    <div class="terminal-output">
+                        Cybersecurity enthusiast with expertise in penetration testing,<br>
+                        vulnerability research, and security tool development.<br>
+                        Passionate about open-source security tools and education.
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@cybersec-portfolio:~$</span>
+                        <span class="terminal-command"><span class="blinking-cursor">_</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title" id="projects">Featured Projects</h2>
+        <div class="projects">
+            <div class="project-card" onclick="openModal('alertTicketModal')">
+                <div class="project-img">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="project-content">
+                    <h3><i class="fas fa-ticket-alt"></i> Alert Ticket Analysis</h3>
+                    <p>Phishing alert investigation case study demonstrating threat analysis and incident response procedures.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Incident Response</span>
+                        <span class="project-tag">Phishing Analysis</span>
+                        <span class="project-tag">Threat Hunting</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link" onclick="event.stopPropagation(); openModal('alertTicketModal')"><i class="fas fa-search"></i> View Case Study</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('pyramidModal')">
+                <div class="project-img">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <div class="project-content">
+                    <h3><i class="fas fa-project-diagram"></i> Pyramid of Pain Analysis</h3>
+                    <p>Analysis of cyber threats using the Pyramid of Pain framework to understand attacker TTPs.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Threat Intelligence</span>
+                        <span class="project-tag">TTPs</span>
+                        <span class="project-tag">Malware Analysis</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link" onclick="event.stopPropagation(); openModal('pyramidModal')"><i class="fas fa-search"></i> View Analysis</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('incidentReportModal')">
+                <div class="project-img">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="project-content">
+                    <h3><i class="fas fa-clipboard-list"></i> Incident Report Analysis</h3>
+                    <p>DDoS attack incident response following NIST framework with detailed mitigation strategies.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">NIST Framework</span>
+                        <span class="project-tag">DDoS</span>
+                        <span class="project-tag">Incident Response</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link" onclick="event.stopPropagation(); openModal('incidentReportModal')"><i class="fas fa-search"></i> View Report</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('pythonAlgorithmModal')">
+                <div class="project-img">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="project-content">
+                    <h3><i class="fab fa-python"></i> Python File Update Algorithm</h3>
+                    <p>Python algorithm for automating security file updates to manage authorized IP addresses.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Automation</span>
+                        <span class="project-tag">Access Control</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link" onclick="event.stopPropagation(); openModal('pythonAlgorithmModal')"><i class="fas fa-search"></i> View Algorithm</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('usbExerciseModal')">
+                <div class="project-img">
+                    <i class="fas fa-usb"></i>
+                </div>
+                <div class="project-content">
+                    <h3><i class="fas fa-parking"></i> Parking Lot USB Exercise</h3>
+                    <p>Analysis of physical security risks through USB baiting and social engineering tactics.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Physical Security</span>
+                        <span class="project-tag">Social Engineering</span>
+                        <span class="project-tag">Risk Analysis</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link" onclick="event.stopPropagation(); openModal('usbExerciseModal')"><i class="fas fa-search"></i> View Exercise</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('assetInventoryModal')">
+                <div class="project-img">
+                    <i class="fas fa-laptop-house"></i>
+                </div>
+                <div class="project-content">
+                    <h3><i class="fas fa-network-wired"></i> Home Asset Inventory</h3>
+                    <p>Comprehensive inventory of home network assets with sensitivity classification and access controls.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Asset Management</span>
+                        <span class="project-tag">Network Security</span>
+                        <span class="project-tag">Risk Assessment</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link" onclick="event.stopPropagation(); openModal('assetInventoryModal')"><i class="fas fa-search"></i> View Inventory</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="skills">Technical Skills</h2>
+        <div class="skills">
+            <div class="skill-category">
+                <h3><i class="fas fa-code"></i> Development</h3>
+                <div class="skill-list">
+                    <span class="skill">Python</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">C/C++</span>
+                    <span class="skill">Bash Scripting</span>
+                    <span class="skill">PowerShell</span>
+                    <span class="skill">SQL</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-shield-alt"></i> Security Tools</h3>
+                <div class="skill-list">
+                    <span class="skill">Metasploit</span>
+                    <span class="skill">Wireshark</span>
+                    <span class="skill">Burp Suite</span>
+                    <span class="skill">Nmap</span>
+                    <span class="skill">John the Ripper</span>
+                    <span class="skill">OWASP ZAP</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-cogs"></i> methodologies</h3>
+                <div class="skill-list">
+                    <span class="skill">Penetration Testing</span>
+                    <span class="skill">Vulnerability Assessment</span>
+                    <span class="skill">Digital Forensics</span>
+                    <span class="skill">Incident Response</span>
+                    <span class="skill">Cryptography</span>
+                    <span class="skill">Security Auditing</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Ticket Modal -->
+    <div id="alertTicketModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('alertTicketModal')">&times;</span>
+
+            <div class="modal-header">
+                <h2>Phishing Alert Investigation</h2>
+                <p>Case Study: Analysis and response to a sophisticated phishing attempt</p>
+            </div>
+
+            <div class="modal-body">
+                <h3>Alert Summary</h3>
+                <table class="ticket-table">
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Alert Message</th>
+                        <th>Severity</th>
+                        <th>Details</th>
+                        <th>Ticket Status</th>
+                    </tr>
+                    <tr>
+                        <td>A-2703</td>
+                        <td>SERVER-MAIL Phishing attempt possible</td>
+                        <td>Medium</td>
+                        <td>The user may have opened a malicious email and opened attachments or clicked links.</td>
+                        <td>Escalated</td>
+                    </tr>
+                </table>
+
+                <div class="ticket-details">
+                    <h3>Investigation Details</h3>
+                    <p>The security team received a phishing alert regarding a suspicious file download on an employee's computer.</p>
+
+                    <div class="ticket-step">
+                        <h4>Step 1: Received phishing alert</h4>
+                        <p>The security team received a phishing alert regarding a suspicious file download on an employee's computer.</p>
+                    </div>
+
+                    <div class="ticket-step">
+                        <h4>Step 2: Evaluate the alert</h4>
+                        <p>The security team investigates the email attachment file's hash and confirms it as malicious.</p>
+                    </div>
+
+                    <div class="ticket-step">
+                        <h4>Step 3.0: Does the email contain any links or attachments?</h4>
+                        <p>Yes, the email contained a suspicious attachment.</p>
+                    </div>
+
+                    <div class="ticket-step">
+                        <h4>Step 3.1: Are the links or attachments malicious?</h4>
+                        <p>Yes, the attachment has been verified as malicious.</p>
+                    </div>
+
+                    <div class="ticket-step">
+                        <h4>Step 3.2: Update the alert ticket and escalate</h4>
+                        <p>The alert ticket is updated with the confirmation of a malicious attachment and escalated for further action according to organizational protocols.</p>
+                    </div>
+                </div>
+
+                <h3>Additional Information</h3>
+                <p><strong>Known malicious file hash:</strong></p>
+                <div class="hash-value">54e6ea47eb04634d3e87fd7787e2136ccfbcc80ade34f246a12cf93bab527f6b</div>
+
+                <p><strong>Email Details:</strong></p>
+                <div class="ticket-details">
+                    <p><strong>From:</strong> Def Communications &lt;76tguyhh6tgftrt7tg.su&gt; &lt;114.114.114.114&gt;</p>
+                    <p><strong>Sent:</strong> Wednesday, July 20, 2022 09:30:14 AM</p>
+                    <p><strong>To:</strong> &lt;hr@inergy.com&gt; &lt;176.157.125.93&gt;</p>
+                    <p><strong>Subject:</strong> Re: Infrastructure Egnieer role</p>
+                    <p><strong>Body:</strong><br>
+                    Dear HR at Ingergy,<br><br>
+                    I am writing for to express my interest in the engineer role posted from the website.<br><br>
+                    There is attached my resume and cover letter. For privacy, the file is password protected. Use the password paradise10789 to open.<br><br>
+                    Thank you,<br><br>
+                    Clyde West</p>
+                    <p><strong>Attachment:</strong> filename="bfsvc.exe"</p>
+                </div>
+
+                <h3>Key Findings</h3>
+                <ul>
+                    <li>Suspicious sender domain (76tguyhh6tgftrt7tg.su)</li>
+                    <li>Password-protected executable attachment (highly unusual for job applications)</li>
+                    <li>Misspelling in subject line ("Egnieer" instead of "Engineer")</li>
+                    <li>Mismatch between claimed company (Ingergy) and actual company (Inergy)</li>
+                    <li>File hash matches known malware signature</li>
+                </ul>
+
+                <h3>Remediation Steps</h3>
+                <ol>
+                    <li>Isolate the affected workstation from the network</li>
+                    <li>Perform malware scan and removal</li>
+                    <li>Reset user credentials</li>
+                    <li>Provide security awareness training to the employee</li>
+                    <li>Block the sender domain and IP addresses</li>
+                    <li>Update email filtering rules to detect similar patterns</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pyramid of Pain Modal -->
+    <div id="pyramidModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('pyramidModal')">&times;</span>
+
+            <div class="modal-header">
+                <h2>Pyramid of Pain Analysis</h2>
+                <p>Threat intelligence framework analysis for understanding attacker TTPs</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>Malicious File Analysis</h3>
+                    <p>Based on the provided information, it's highly likely that the file with the SHA256 hash "54e6ea47eb04634d3e87fd7787e2136ccfbcc80ade34f246a12cf93bab527f6b" is malicious.</p>
+
+                    <p>The employee's computer experienced unauthorized executable file creation shortly after opening the attachment from the email. Moreover, the intrusion detection system promptly detected these activities and alerted the SOC. Furthermore, according to virustotal.com, 58 security vendors and 3 sandboxes have flagged the file as malware, corroborating its suspicious nature.</p>
+
+                    <p>The consistent assessment of the file's potential maliciousness by multiple sources, coupled with the unauthorized activities observed on the employee's computer, strongly suggests that the file is indeed malicious.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Pyramid of Pain Components</h3>
+
+                    <h4>TTPs (Tactics, Techniques & Procedures)</h4>
+                    <ul class="modal-list">
+                        <li><strong>Process Injection (T1055)</strong>: Method used by the malware to inject code into legitimate processes</li>
+                        <li><strong>Spawns processes</strong>: Creates additional processes to execute malicious activities</li>
+                    </ul>
+
+                    <h4>Tools</h4>
+                    <ul class="modal-list">
+                        <li>Command-line utilities</li>
+                        <li>Scripting languages</li>
+                        <li>Network utilities</li>
+                        <li>System administration tools</li>
+                    </ul>
+
+                    <h4>Network/Host Artifacts</h4>
+                    <ul class="modal-list">
+                        <li>http://crl.verisign.com/pca3.crl</li>
+                    </ul>
+
+                    <h4>Domain Names</h4>
+                    <ul class="modal-list">
+                        <li>https://www.virustotal.com/gui/domain/a-0001.a-afdentry.net.trafficmanager.net</li>
+                    </ul>
+
+                    <h4>IP Addresses</h4>
+                    <ul class="modal-list">
+                        <li>104.115.151.81</li>
+                    </ul>
+
+                    <h4>Hash Values</h4>
+                    <ul class="modal-list">
+                        <li>MD5: 287d612e29b71c90aa54947313810a25</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Analysis Implications</h3>
+                    <p>The Pyramid of Pain framework demonstrates that the higher up the pyramid you can deny resources to adversaries, the more pain you cause them. By identifying and blocking these indicators at multiple levels, defenders can significantly increase the cost for attackers to continue their operations.</p>
+
+                    <p>This analysis shows capabilities in threat intelligence gathering, malware analysis, and understanding of attacker methodologies.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Incident Report Modal -->
+    <div id="incidentReportModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('incidentReportModal')">&times;</span>
+
+            <div class="modal-header">
+                <h2>Incident Report Analysis</h2>
+                <p>DDoS attack response following NIST Cybersecurity Framework</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>Summary</h3>
+                    <p>Our organization faced a DDoS attack, halting internal network operations for two hours. The attack flooded our network with ICMP packets, blocking normal traffic access. We reacted by blocking incoming ICMP packets and stopping non-critical services, restoring critical functions. Investigation revealed an unconfigured firewall vulnerability exploited by a malicious actor. To prevent future attacks, we enhanced firewall rules, verified source IP addresses, deployed network monitoring tools, and implemented an IDS/IPS system.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>NIST Framework Application</h3>
+
+                    <h4>Identify</h4>
+                    <p>A DDoS (Distributed Denial of Service) attack struck our organization, disrupting internal network operations for two hours. The attack flooded our network with excessive traffic, overwhelming our systems and causing them to malfunction. During this time, our network services were inaccessible to users, affecting their ability to perform tasks and access resources. The incident was resolved after measures were taken to mitigate the attack and restore network functionality.</p>
+
+                    <h4>Protect</h4>
+                    <p>In the "Protect" phase of our cybersecurity strategy, we enhance defenses against DDoS attacks by updating firewall rules to restrict ICMP traffic and implementing source IP address verification to counter spoofing attempts. We will be Strengthening firewall security controls with intrusion prevention systems and regular audits ensures ongoing protection. We will be Developing incident response plans specific to DDoS incidents, which strengthens readiness, ensuring a coordinated and effective response to mitigate network disruptions and safeguard critical assets.</p>
+
+                    <h4>Detect</h4>
+                    <p>To enhance network security post-DDoS attack, we'll implement several measures aligned with the NIST CSF. Firstly, we'll deploy advanced network monitoring software to detect abnormal traffic patterns indicative of attacks. Additionally, we'll utilize an IDS/IPS system to filter out suspicious ICMP traffic. Enhancements will include user authentication mechanisms to track authorized users and monitor for unauthorized access, ensuring prompt detection and response to any unusual activities on user accounts.</p>
+
+                    <h4>Respond</h4>
+                    <p>In the event of a future cybersecurity incident, our response plan will be swift and methodical. First, we'll isolate affected systems from the network to contain the threat's spread. Simultaneously, we'll activate our incident response team to assess the situation, gather evidence, and mitigate the attack's impact. Communication channels will be opened to inform relevant stakeholders and coordinate response efforts. Post-incident, we'll conduct a thorough analysis to identify vulnerabilities and implement necessary improvements to prevent similar incidents in the future.</p>
+
+                    <h4>Recover</h4>
+                    <p>To recover from the cybersecurity incident, we need immediate access to backup data and system configurations. Restoration priorities include critical network services and data repositories. Our recovery processes involve systematically restoring affected systems, verifying their integrity, and ensuring functionality. We leverage incident response protocols to guide recovery efforts, with clear escalation paths and roles defined. Regular backups, maintained off-site, facilitate swift recovery. Post-incident, comprehensive reviews inform process enhancements and reinforce our resilience against future threats, ensuring our organization can swiftly bounce back from any cybersecurity challenges we face.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Python Algorithm Modal -->
+    <div id="pythonAlgorithmModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('pythonAlgorithmModal')">&times;</span>
+
+            <div class="modal-header">
+                <h2>Python File Update Algorithm</h2>
+                <p>Automating security file updates for access control management</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>Project Description</h3>
+                    <p>As a cybersecurity professional at a health care company, tasked to regularly update a file that identifies the employees who can access restricted content. In this scenario, I had a text file containing IP addresses authorized to access specific content in my organization. With Python, I developed an algorithm to automate the process of parsing and updating this file, ensuring that only authorized IP addresses have access.</p>
+
+                    <p>By parsing the file and removing unauthorized IP addresses, I strengthened the security posture of our organization's systems. This task highlighted the practical application of Python in cybersecurity, showcasing its ability to automate repetitive and critical tasks efficiently. Through this exercise, I enhanced my skills in file handling, data manipulation, and algorithm development, which are crucial in the cybersecurity domain.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Algorithm Implementation Steps</h3>
+
+                    <h4>1. Open the file that contains the allow list</h4>
+                    <p>The assignment operator = was used to assign values to variables. The print() function was used to display the values of variables. import_file was assigned the name of the file "allow_list.txt". remove_list was assigned a list of IP addresses that were no longer allowed to access restricted information.</p>
+
+                    <h4>2. Read the file contents</h4>
+                    <p>The with statement was used to open the file specified in import_file in read mode ("r"). The file was opened using the open() function. The contents of the file were then read using the .read() method and stored in a variable named ip_addresses.</p>
+
+                    <h4>3. Convert the string into a list</h4>
+                    <p>The .split() method was used to convert the string ip_addresses into a list. By default, .split() splits the string by whitespace characters and returns a list of substrings.</p>
+
+                    <h4>4. Iterate through the remove list</h4>
+                    <p>An iterative statement was constructed to loop through the elements of the ip_addresses list. In each iteration, the loop variable element contained one IP address from the list.</p>
+
+                    <h4>5. Remove IP addresses that are on the remove list</h4>
+                    <p>Within the loop, a conditional statement checks if the current IP address (element) is in the remove_list. If it is, the IP address is removed from the ip_addresses list using the .remove() method.</p>
+
+                    <h4>6. Update the file with the revised list of IP addresses</h4>
+                    <p>After removing the specified IP addresses, I converted the ip_addresses list back to a string using the .join() method with a space as the separator. This allowed me to rewrite the original file by opening it in write mode ("w") within another with statement and using the .write() method to replace its contents with the updated ip_addresses string.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Summary</h3>
+                    <p>To summarize the Algorithm for file updates employed, I set up variables for the allow list file and the list of IP addresses to remove. Then, I read the content of the allow list file and split it into individual IP addresses. Next, I compared each IP address in the allow list with those in the remove list.</p>
+
+                    <p>If I found a matching IP address, I removed it from the allow list. Once I finished checking and removing any matching IP addresses, I converted the updated allow list back into a string and overwrote the original file with the modified content.</p>
+
+                    <p>This process ensured that any IP addresses identified in the remove list are effectively removed from the allow list file, maintaining the access control system's accuracy and security.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USB Exercise Modal -->
+    <div id="usbExerciseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('usbExerciseModal')">&times;</span>
+
+            <div class="modal-header">
+                <h2>Parking Lot USB Exercise</h2>
+                <p>Analysis of physical security risks through USB baiting</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>Contents Analysis</h3>
+                    <p>The device contains a mix of personal and work-related files belonging to Jorge Bailey, the human resource manager at Rhetorical Hospital. While there are family and pet photos that are personal in nature, there are also professional documents such as a new hire letter and an employee shift schedule, which may contain Personally Identifiable Information (PII) and sensitive work-related information. Storing personal files alongside work files on the same device may pose security risks and could potentially lead to data breaches if the device is lost or compromised.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Attacker Mindset</h3>
+                    <p>If the files contain sensitive work-related information or PII, an attacker could use them for identity theft, financial fraud, or to gain unauthorized access to the hospital's systems. Additionally, if the personal files include information about Jorge's family or relatives, they could be used for social engineering attacks targeting him or his loved ones. The presence of work-related documents could potentially provide insight into the hospital's operations and infrastructure, facilitating targeted attacks against the organization's business interests. Considering the possibility of staging, it's crucial to thoroughly investigate the origins and contents of the USB drive to ascertain any potential security risks or threats.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Risk Analysis & Mitigation</h3>
+                    <p>To mitigate USB baiting attacks, organizations can implement several controls. First, they should enforce strict policies prohibiting the use of unauthorized USB devices and encourage employees to report any found devices to the IT security team. Secondly, endpoint security solutions should be deployed to scan and detect malicious software on connected USB drives automatically. Additionally, employee training programs can raise awareness about the risks associated with inserting unknown USB devices into company workstations, emphasizing the importance of vigilance and adherence to security protocols. Regular security audits and assessments can also help identify vulnerabilities in the organization's defense mechanisms and improve incident response procedures.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Key Takeaways</h3>
+                    <ul class="modal-list">
+                        <li>USB devices found in public places should never be plugged into organizational systems</li>
+                        <li>Personal and work files should never be stored on the same portable device</li>
+                        <li>Social engineering attacks often leverage personal information to increase success rates</li>
+                        <li>Organizations need comprehensive policies regarding removable media usage</li>
+                        <li>Regular security awareness training is critical for preventing these types of attacks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asset Inventory Modal -->
+    <div id="assetInventoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('assetInventoryModal')">&times;</span>
+
+            <div class="modal-header">
+                <h2>Home Asset Inventory</h2>
+                <p>Comprehensive inventory of home network assets with security classification</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>Asset Inventory Overview</h3>
+                    <p>This project involved creating a detailed inventory of all devices connected to a home network, classifying them by sensitivity level, and implementing appropriate access controls. The inventory helps in understanding the attack surface and implementing proper security measures.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Asset Details</h3>
+                    <table class="ticket-table">
+                        <tr>
+                            <th>Asset</th>
+                            <th>Network Access</th>
+                            <th>Owner</th>
+                            <th>Location</th>
+                            <th>Sensitivity</th>
+                        </tr>
+                        <tr>
+                            <td>Network router</td>
+                            <td>Continuous</td>
+                            <td>Internet service provider (ISP)</td>
+                            <td>On-premises</td>
+                            <td>Confidential</td>
+                        </tr>
+                        <tr>
+                            <td>Desktop</td>
+                            <td>Occasional</td>
+                            <td>Homeowner</td>
+                            <td>On-premises</td>
+                            <td>Restricted</td>
+                        </tr>
+                        <tr>
+                            <td>Guest smartphone</td>
+                            <td>Occasional</td>
+                            <td>Friend</td>
+                            <td>On and Off-premises</td>
+                            <td>Internal-only</td>
+                        </tr>
+                        <tr>
+                            <td>Work Laptop</td>
+                            <td>Occasional</td>
+                            <td>Workplace</td>
+                            <td>On-premises</td>
+                            <td>Confidential</td>
+                        </tr>
+                        <tr>
+                            <td>Game Console</td>
+                            <td>Occasional</td>
+                            <td>Homeowner</td>
+                            <td>On-premises</td>
+                            <td>Internal-only</td>
+                        </tr>
+                        <tr>
+                            <td>Personal smartphone</td>
+                            <td>Continuous</td>
+                            <td>Homeowner</td>
+                            <td>On-premises</td>
+                            <td>Restricted</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Security Controls Implemented</h3>
+
+                    <h4>Access Designation Categories</h4>
+                    <ul class="modal-list">
+                        <li><strong>Restricted</strong>: Need-to-know basis access</li>
+                        <li><strong>Confidential</strong>: Limited to specific users</li>
+                        <li><strong>Internal-only</strong>: Users on-premises only</li>
+                        <li><strong>Public</strong>: Anyone can access</li>
+                    </ul>
+
+                    <h4>Network Segmentation</h4>
+                    <p>The router has been configured with both 2.4 GHz and 5 GHz connections, with all devices on the home network connecting to the 5 GHz frequency for better performance and security.</p>
+
+                    <h4>Device-Specific Security Measures</h4>
+                    <ul class="modal-list">
+                        <li><strong>Work Laptop</strong>: Secured with passwords, encryption, and other security measures to protect sensitive company information</li>
+                        <li><strong>Game Console</strong>: Regularly updated firmware and cautious about sharing personal information online</li>
+                        <li><strong>Personal smartphone</strong>: Using strong passwords and keeping software up to date</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Risk Assessment Insights</h3>
+                    <p>This inventory exercise revealed several important security considerations for home networks:</p>
+                    <ul class="modal-list">
+                        <li>Mixed-use devices (personal and work) create additional attack vectors</li>
+                        <li>Guest devices on the network represent potential security risks</li>
+                        <li>IoT devices like game consoles often have weaker security postures</li>
+                        <li>Network segmentation is crucial for containing potential breaches</li>
+                        <li>Regular firmware updates are essential for maintaining device security</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+                <p class="footer-text">© 2023 CyberSec Portfolio. All rights reserved.</p>
+                <p class="footer-text">This page is for demonstration purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple terminal typing effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const commands = [
+                'whoami',
+                'ls ~/projects',
+                'nmap -sV target.com',
+                'python exploit.py --target example.com'
+            ];
+            let commandIndex = 0;
+            let charIndex = 0;
+            const commandElement = document.querySelector('.terminal-command');
+            const cursor = document.querySelector('.blinking-cursor');
+
+            function typeNextCommand() {
+                if (commandIndex < commands.length) {
+                    if (charIndex < commands[commandIndex].length) {
+                        commandElement.innerHTML = commands[commandIndex].substring(0, charIndex + 1) + '<span class="blinking-cursor">_</span>';
+                        charIndex++;
+                        setTimeout(typeNextCommand, 100);
+                    } else {
+                        setTimeout(() => {
+                            commandElement.innerHTML = '<span class="blinking-cursor">_</span>';
+                            charIndex = 0;
+                            commandIndex++;
+                            setTimeout(typeNextCommand, 500);
+                        }, 2000);
+                    }
+                } else {
+                    // Restart from the beginning
+                    commandIndex = 0;
+                    setTimeout(typeNextCommand, 1000);
+                }
+            }
+
+            // Start the typing effect
+            setTimeout(typeNextCommand, 1000);
+
+            // Modal functions
+            window.openModal = function(modalId) {
+                document.getElementById(modalId).style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeModal = function(modalId) {
+                document.getElementById(modalId).style.display = 'none';
+                document.body.style.overflow = 'auto';
+            };
+
+            // Close modal when clicking outside content
+            window.onclick = function(event) {
+                const modals = document.getElementsByClassName('modal');
+                for (let i = 0; i < modals.length; i++) {
+                    if (event.target == modals[i]) {
+                        modals[i].style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                }
+            };
+        });
+    </script>
+</body>
+</html>
